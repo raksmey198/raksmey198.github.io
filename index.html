@@ -6,118 +6,345 @@
 <title>Raksmey Thea | Geotechnical Engineering Researcher</title>
 <meta name="description" content="Raksmey Thea, integrated MSc-PhD student at Chonnam National University. Research on machine learning for settlement prediction and site characterization.">
 <style>
-  :root { --text:#1a1a1a; --muted:#5a5a5a; --line:#d9d9d9; --blue:#1F4E79; --bg:#ffffff; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: Georgia, "Times New Roman", serif; line-height:1.65; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
-  header.top { border-bottom:1px solid var(--line); }
-  nav { display:flex; gap:20px; flex-wrap:wrap; padding:14px 0; font-family: Arial, Helvetica, sans-serif; font-size:15px; }
-  nav a { color:var(--blue); text-decoration:none; }
-  nav a:hover { text-decoration:underline; }
-  h1 { font-size:2.1rem; margin:40px 0 4px; color:var(--blue); }
-  .role { color:var(--muted); margin:0 0 20px; font-size:1.05rem; }
-  h2 { font-family: Arial, Helvetica, sans-serif; font-size:1.2rem; color:var(--blue); border-bottom:1px solid var(--line); padding-bottom:6px; margin:44px 0 16px; }
+  :root { --ink:#17212b; --muted:#566574; --line:#dfe5ec; --blue:#1F4E79; --blue-2:#2a6aa3; --deep:#10324f;
+          --sand:#c9a36a; --paper:#ffffff; --soft:#f4f7fa; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65;
+         font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  h1, h2, h3 { font-family:Georgia, "Times New Roman", serif; line-height:1.25; }
   a { color:var(--blue); }
-  ul { padding-left:20px; }
-  li { margin-bottom:12px; }
-  .meta { color:var(--muted); font-size:0.95rem; }
-  .files { font-family: Arial, Helvetica, sans-serif; font-size:14px; margin-top:4px; }
-  .tag { font-family: Arial, Helvetica, sans-serif; font-size:13px; color:var(--blue); }
-  footer { border-top:1px solid var(--line); margin-top:56px; padding:18px 0 40px; color:var(--muted); font-size:0.9rem; font-family: Arial, Helvetica, sans-serif; }
-  @media (max-width:520px){ h1{font-size:1.7rem;} }
+  a:focus-visible { outline:3px solid var(--sand); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+
+  header.top { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { font-family:Georgia, serif; font-weight:700; color:var(--deep); text-decoration:none; white-space:nowrap; }
+  nav { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { padding:16px 10px; font-size:15px; text-decoration:none; color:var(--muted); white-space:nowrap;
+          border-bottom:3px solid transparent; }
+  nav a:hover, nav a.on { color:var(--blue); border-bottom-color:var(--blue); }
+
+  .hero { color:#fff; background:linear-gradient(135deg, var(--deep) 0%, var(--blue) 60%, var(--blue-2) 100%); }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:34px; align-items:center; padding-top:56px; padding-bottom:56px; }
+  .hello { margin:0 0 6px; letter-spacing:.14em; text-transform:uppercase; font-size:13px; color:#cfe0f0; }
+  .hero h1 { margin:0 0 12px; font-size:clamp(2.3rem, 5.5vw, 3.6rem); }
+  .tagline { margin:0 0 14px; font-size:1.3rem; font-family:Georgia, serif; color:#f4e3c3; }
+  .role { margin:0 0 26px; color:#dbe8f4; max-width:34em; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:15px; font-weight:600;
+         border:2px solid var(--blue); background:var(--blue); color:#fff; transition:transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(16,50,79,.22); }
+  .btn.ghost { background:transparent; color:var(--blue); }
+  .hero .btn { background:#fff; border-color:#fff; color:var(--deep); }
+  .hero .btn.ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.65); }
+  .art { width:100%; height:auto; filter:drop-shadow(0 18px 30px rgba(0,0,0,.28)); }
+
+  section { padding:58px 0; }
+  section.alt { background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  h2 { margin:0 0 6px; font-size:1.75rem; color:var(--deep); }
+  h2::after { content:""; display:block; width:54px; height:4px; margin-top:10px; border-radius:2px; background:var(--sand); }
+  .lead { margin:14px 0 26px; color:var(--muted); max-width:46em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px;
+          transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .card:hover { transform:translateY(-4px); border-color:#b9cbdc; box-shadow:0 14px 28px rgba(16,50,79,.12); }
+  .card h3 { margin:12px 0 8px; font-size:1.15rem; color:var(--deep); }
+  .card p { margin:0 0 12px; }
+  .card svg.icon { width:46px; height:46px; }
+  .meta { color:var(--muted); font-size:.95rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none; }
+  .chips li { background:#e8f0f8; color:var(--deep); border-radius:999px; padding:5px 13px; font-size:13.5px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; margin-top:22px; }
+  .fact { border-left:4px solid var(--blue); background:var(--soft); border-radius:0 10px 10px 0; padding:12px 16px; }
+  .fact b { display:block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); }
+
+  .lab { display:grid; grid-template-columns:150px 1fr; gap:28px; align-items:start; background:#fff; border:1px solid var(--line);
+         border-top:5px solid var(--blue); border-radius:14px; padding:28px; }
+  .badge { aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg, var(--blue-2), var(--deep)); color:#fff;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:Georgia, serif; }
+  .badge strong { font-size:2rem; letter-spacing:.05em; }
+  .badge span { font-size:12px; color:#cfe0f0; }
+  .lab h3 { margin:0 0 4px; font-size:1.35rem; color:var(--deep); }
+  .lab .btn { margin-top:20px; }
+
+  .timeline { list-style:none; margin:0; padding:0; border-left:3px solid #cdd9e5; }
+  .timeline > li { position:relative; padding:0 0 22px 26px; }
+  .timeline > li::before { content:""; position:absolute; left:-9.5px; top:22px; width:16px; height:16px; border-radius:50%;
+                           background:#fff; border:4px solid var(--blue); }
+  .when { display:inline-block; font-size:13px; font-weight:700; color:#fff; background:var(--blue); border-radius:6px; padding:2px 9px; }
+  .authors { color:var(--muted); font-size:.95rem; }
+
+  footer { background:var(--deep); color:#cfe0f0; padding:26px 0 36px; font-size:.92rem; }
+  .contact { display:flex; flex-wrap:wrap; gap:12px; padding:0; list-style:none; }
+
+  .js .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .js .reveal.seen { opacity:1; transform:none; }
+
+  .flow { stroke-dasharray:7 7; animation:flow 1.4s linear infinite; }
+  .drop { animation:rise 4s ease-in infinite; opacity:0; }
+  .load { animation:settle 9s ease-in-out infinite alternate; }
+  .curve { stroke-dasharray:260; animation:draw 9s ease-out infinite; }
+  @keyframes flow { to { stroke-dashoffset:-14; } }
+  @keyframes rise { 0% { transform:translateY(0); opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { transform:translateY(-135px); opacity:0; } }
+  @keyframes settle { 0% { transform:translateY(0); } 100% { transform:translateY(12px); } }
+  @keyframes draw { 0% { stroke-dashoffset:260; } 70%, 100% { stroke-dashoffset:0; } }
+
+  @media (max-width:760px) {
+    .hero .wrap { grid-template-columns:1fr; padding-top:40px; padding-bottom:40px; }
+    header.top .wrap { flex-direction:column; gap:0; align-items:stretch; }
+    .brand { padding-top:10px; }
+    nav a { padding:10px 8px; }
+    html { scroll-padding-top:96px; }
+    section { padding:42px 0; }
+    .lab { grid-template-columns:1fr; }
+    .badge { width:110px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    .flow, .drop, .load, .curve { animation:none; }
+    .drop { opacity:1; }
+    .curve { stroke-dasharray:none; }
+    .js .reveal { opacity:1; transform:none; transition:none; }
+  }
 </style>
+<script>document.documentElement.className = "js";</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <nav>
+    <a class="brand" href="#home">Raksmey Thea</a>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#lab">Lab</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#conferences">Conferences</a>
-      <a href="#projects">Class project</a>
+      <a href="#projects">Class projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <h1>Raksmey Thea</h1>
-  <p class="role">Integrated MSc-PhD Student, Dept. of Architecture and Civil Engineering, Chonnam National University, Gwangju, South Korea</p>
+<div class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="hello">Geotechnical engineering researcher</p>
+      <h1>Raksmey Thea</h1>
+      <p class="tagline">Understanding how soft ground settles, with physics and machine learning.</p>
+      <p class="role">Integrated MSc-PhD Student, Dept. of Architecture and Civil Engineering, Chonnam National University, Gwangju, South Korea</p>
+      <div class="buttons">
+        <a class="btn" href="#research">Explore my research</a>
+        <a class="btn ghost" href="#projects">Class projects</a>
+      </div>
+    </div>
 
+    <svg class="art" viewBox="0 0 440 330" role="img" aria-label="Illustration: a fill load on soft clay with vertical drains. Water rises through the drains while the ground settles over time.">
+      <rect x="0" y="0" width="440" height="330" rx="16" fill="#0d2a43"/>
+      <rect x="244" y="10" width="184" height="66" rx="8" fill="#ffffff" opacity=".96"/>
+      <text x="254" y="25" font-size="11" fill="#566574">Settlement with time</text>
+      <path d="M256 32V68H418" fill="none" stroke="#9aaabb" stroke-width="1.2"/>
+      <path class="curve" d="M258 33C282 36 292 58 322 62S388 66 416 66" fill="none" stroke="#2a6aa3" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="14" y="118" width="412" height="152" fill="#4e6d85"/>
+      <rect x="14" y="270" width="412" height="46" fill="#33495c"/>
+      <g class="load">
+        <path d="M70 108L112 78H328L370 108Z" fill="#c9a36a"/>
+        <rect x="14" y="107" width="412" height="12" fill="#b78f57"/>
+        <text x="220" y="99" font-size="13" text-anchor="middle" fill="#3a2a10">Fill</text>
+      </g>
+      <g stroke="#e8f4ff" stroke-width="3" fill="none">
+        <path class="flow" d="M98 268V120"/><path class="flow" d="M159 268V120"/><path class="flow" d="M220 268V120"/>
+        <path class="flow" d="M281 268V120"/><path class="flow" d="M342 268V120"/>
+      </g>
+      <g fill="#7fd0ff">
+        <circle class="drop" cx="98" cy="260" r="5"/><circle class="drop" cx="159" cy="260" r="5" style="animation-delay:1.1s"/>
+        <circle class="drop" cx="220" cy="260" r="5" style="animation-delay:2.3s"/><circle class="drop" cx="281" cy="260" r="5" style="animation-delay:.6s"/>
+        <circle class="drop" cx="342" cy="260" r="5" style="animation-delay:1.8s"/>
+      </g>
+      <text x="26" y="200" font-size="13" fill="#ffffff">Soft clay</text>
+      <text x="220" y="297" font-size="12" text-anchor="middle" fill="#cfe0f0">Vertical drains speed up consolidation</text>
+    </svg>
+  </div>
+</div>
+
+<main>
   <section id="about">
-    <h2>About</h2>
-    <p>I earned my engineering degree in Civil Engineering from the Institute of Technology of Cambodia in 2021. Before starting the integrated Master's-Ph.D. program, I worked as a structural engineer, responsible for structural design, including foundation systems.</p>
-    <p><strong>Research focus:</strong> regional geotechnical site characterization, settlement, and ground improvement.</p>
+    <div class="wrap reveal">
+      <h2>About</h2>
+      <p class="lead">I earned my engineering degree in Civil Engineering from the Institute of Technology of Cambodia in 2021. Before starting the integrated Master's-Ph.D. program, I worked as a structural engineer, responsible for structural design, including foundation systems.</p>
+      <div class="facts">
+        <div class="fact"><b>Research focus</b>Regional geotechnical site characterization, settlement, and ground improvement.</div>
+        <div class="fact"><b>Now</b>Integrated MSc-PhD student at Chonnam National University.</div>
+        <div class="fact"><b>Before</b>Structural engineer; B.Eng. in Civil Engineering, Institute of Technology of Cambodia (2021).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab" class="alt">
+    <div class="wrap reveal">
+      <h2>My lab</h2>
+      <p class="lead">I am part of a geotechnical research group at Chonnam National University.</p>
+      <div class="lab">
+        <div class="badge" aria-hidden="true"><strong>GIRL</strong><span>CNU, Gwangju</span></div>
+        <div>
+          <h3>Geo Innovation Research Laboratory</h3>
+          <p class="meta">Led by Professor Changho Lee, Chonnam National University</p>
+          <p>The lab studies geomaterials and new approaches in geotechnical engineering. Its work is mainly experimental, supported by numerical analysis, and uses methods such as elastic and electromagnetic wave testing to understand how soils behave.</p>
+          <ul class="chips">
+            <li>Wave-based testing and sensors</li>
+            <li>Particle-scale geotechnics</li>
+            <li>Bio- and polymer-treated soils</li>
+            <li>Geostatistics and liquefaction</li>
+            <li>Physics-informed machine learning</li>
+            <li>Geothermal structures and cavity detection</li>
+          </ul>
+          <a class="btn" href="https://sites.google.com/view/girl2019/home" target="_blank" rel="noopener">Visit the lab website &#8599;</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="research">
-    <h2>Research</h2>
-    <p><strong>Physics-informed machine learning for site characterization and spatial transfer learning</strong></p>
-    <ul>
-      <li>Physics-informed machine learning for ground settlement prediction in spatially heterogeneous ground conditions, combining physical governing equations, inverse parameter estimation, and field monitoring data.</li>
-      <li>Three-dimensional site characterization and spatial transfer learning for geotechnical prediction across sites with varying ground improvement conditions and limited subsurface investigation.</li>
-    </ul>
+    <div class="wrap reveal">
+      <h2>Research</h2>
+      <p class="lead">Physics-informed machine learning for site characterization and spatial transfer learning.</p>
+      <div class="grid">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 6v36h35" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linecap="round"/><path d="M10 11c8 1 9 21 17 24s10 3 14 3" fill="none" stroke="#c9a36a" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3>Ground settlement prediction</h3>
+          <p>Physics-informed machine learning for ground settlement prediction in spatially heterogeneous ground conditions, combining physical governing equations, inverse parameter estimation, and field monitoring data.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l19 9-19 9-19-9z" fill="#e8f0f8" stroke="#1F4E79" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 24l19 9 19-9M5 33l19 9 19-9" fill="none" stroke="#1F4E79" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="15" r="3.2" fill="#c9a36a"/></svg>
+          <h3>3D site characterization</h3>
+          <p>Three-dimensional site characterization and spatial transfer learning for geotechnical prediction across sites with varying ground improvement conditions and limited subsurface investigation.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section id="publications">
-    <h2>Journal paper</h2>
-    <ul>
-      <li>
-        Thea, R., Jeong, Y., Chien, D., and Lee, C. (2026). Spatial encoding strategies for XGBoost-based consolidation settlement prediction: a comparative study at Songdo New City. <em>Journal of the Korean Geotechnical Society</em>, 42(4), 75-89.
-        <a href="https://doi.org/10.7843/kgs.2026.42.4.75">doi:10.7843/kgs.2026.42.4.75</a>
-        <div class="meta">Compares five ways of encoding location (raw coordinates, distance to neighboring points, buffer distance, polynomial, radial basis functions) in an XGBoost model. Distance to neighboring points performed best (test R&sup2; = 0.776 against 0.719 for raw coordinates).</div>
-      </li>
-    </ul>
+  <section id="publications" class="alt">
+    <div class="wrap reveal">
+      <h2>Journal paper</h2>
+      <p class="lead">Published in the Journal of the Korean Geotechnical Society.</p>
+      <article class="card">
+        <span class="when">2026</span>
+        <h3>Spatial encoding strategies for XGBoost-based consolidation settlement prediction: a comparative study at Songdo New City</h3>
+        <p class="authors">Thea, R., Jeong, Y., Chien, D., and Lee, C. <em>Journal of the Korean Geotechnical Society</em>, 42(4), 75-89.</p>
+        <p>Compares five ways of encoding location (raw coordinates, distance to neighboring points, buffer distance, polynomial, radial basis functions) in an XGBoost model. Distance to neighboring points performed best (test R&sup2; = 0.776 against 0.719 for raw coordinates).</p>
+        <a class="btn ghost" href="https://doi.org/10.7843/kgs.2026.42.4.75" target="_blank" rel="noopener">doi:10.7843/kgs.2026.42.4.75 &#8599;</a>
+      </article>
+    </div>
   </section>
 
   <section id="conferences">
-    <h2>Conference abstracts</h2>
-    <ul>
-      <li>
-        <strong>Physics-guided LightGBM for settlement time-series prediction in heterogeneous reclaimed land.</strong>
-        Thea, R. and Lee, C. The 4th Workshop on Future of Machine Learning in Geotechnics (4th FOMLIG), Seoul, Korea, August 26-28, 2026.
-        <div class="meta">Busan Eco Delta Smart City case. Consolidation theory built into the model inputs; overall R&sup2; = 0.817, RMSE = 23.72 cm with spatial leave-one-out validation.</div>
-        <div class="files"><a href="pdf/FOMLIG4-2026-abstract.pdf">Abstract (PDF)</a></div>
-      </li>
-      <li>
-        <strong>The influence of Geotechnical Distance Fields (GDFs) on spatial prediction of primary consolidation using artificial neural network.</strong>
-        Thea, R., Boakye, K. A., and Lee, C. The 5th International Symposium on Machine Learning &amp; Big Data in Geoscience (5ISMLG), Hong Kong, May 10-13, 2026.
-        <div class="meta">Songdo New City, 463 boreholes. Distances to neighboring boreholes gave the best accuracy (R&sup2; = 0.86).</div>
-        <div class="files"><a href="pdf/5ISMLG-2026-abstract.pdf">Abstract (PDF)</a></div>
-      </li>
-      <li>
-        <strong>Enhancing settlement spatial prediction accuracy through spatial encoding using machine learning.</strong>
-        Thea, R., Chien, D., and Lee, C. KGS Spring National Conference, Seoul, Korea, March 26-27, 2026.
-        <div class="files"><a href="pdf/KGS-Spring-2026-abstract.pdf">Abstract (PDF)</a></div>
-      </li>
-    </ul>
+    <div class="wrap reveal">
+      <h2>Conference abstracts</h2>
+      <p class="lead">Newest first.</p>
+      <ol class="timeline">
+        <li>
+          <article class="card">
+            <span class="when">Aug 2026 &middot; Seoul</span>
+            <h3>Physics-guided LightGBM for settlement time-series prediction in heterogeneous reclaimed land</h3>
+            <p class="authors">Thea, R. and Lee, C. The 4th Workshop on Future of Machine Learning in Geotechnics (4th FOMLIG), Seoul, Korea, August 26-28, 2026.</p>
+            <p class="meta">Busan Eco Delta Smart City case. Consolidation theory built into the model inputs; overall R&sup2; = 0.817, RMSE = 23.72 cm with spatial leave-one-out validation.</p>
+            <a href="pdf/FOMLIG4-2026-abstract.pdf">Abstract (PDF)</a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="when">May 2026 &middot; Hong Kong</span>
+            <h3>The influence of Geotechnical Distance Fields (GDFs) on spatial prediction of primary consolidation using artificial neural network</h3>
+            <p class="authors">Thea, R., Boakye, K. A., and Lee, C. The 5th International Symposium on Machine Learning &amp; Big Data in Geoscience (5ISMLG), Hong Kong, May 10-13, 2026.</p>
+            <p class="meta">Songdo New City, 463 boreholes. Distances to neighboring boreholes gave the best accuracy (R&sup2; = 0.86).</p>
+            <a href="pdf/5ISMLG-2026-abstract.pdf">Abstract (PDF)</a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <span class="when">Mar 2026 &middot; Seoul</span>
+            <h3>Enhancing settlement spatial prediction accuracy through spatial encoding using machine learning</h3>
+            <p class="authors">Thea, R., Chien, D., and Lee, C. KGS Spring National Conference, Seoul, Korea, March 26-27, 2026.</p>
+            <a href="pdf/KGS-Spring-2026-abstract.pdf">Abstract (PDF)</a>
+          </article>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section id="projects">
-    <h2>Class project: PINN settlement predictor</h2>
-    <p>An app for my research. It predicts the settlement, excess pore pressure and degree of consolidation of soft clay improved with vertical drains, using a trained physics-informed neural network.</p>
-    <p><a href="https://pinn-settlement-app-i2buez5m5k9jfhk5kslheo.streamlit.app/" target="_blank" rel="noopener">Open the app</a> (password needed; a research tool shown for a class demonstration).</p>
-
-    <h2>Class project: UHPC literature review</h2>
-    <p>For a smart-concrete class, I built an LLM-maintained wiki of the literature on ultra-high-performance concrete (UHPC), organized by theme: materials, early-age behavior, durability, structural performance, and sustainability.</p>
-    <p><a href="uhpc-wiki.html">Open the interactive wiki map</a> (37 pages and their links; point at a dot to see its connections).</p>
-    <p><a href="presentation.html">Open the presentation slides</a> (how this website and wiki were built; use the arrow keys to move through the slides).</p>
+  <section id="projects" class="alt">
+    <div class="wrap reveal">
+      <h2>Class projects</h2>
+      <p class="lead">Work from my smart-concrete class.</p>
+      <div class="grid">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#1F4E79" stroke-width="2"><path d="M10 12L24 8M10 12L24 24M10 24L24 8M10 24L24 40M10 36L24 24M10 36L24 40M24 8L39 24M24 24L39 24M24 40L39 24" fill="none"/></g><g fill="#1F4E79"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="24" r="4"/><circle cx="10" cy="36" r="4"/><circle cx="24" cy="8" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="40" r="4"/></g><circle cx="39" cy="24" r="5.5" fill="#c9a36a"/></svg>
+          <h3>PINN settlement predictor</h3>
+          <p>An app for my research. It predicts the settlement, excess pore pressure and degree of consolidation of soft clay improved with vertical drains, using a trained physics-informed neural network.</p>
+          <p class="meta">Password needed; a research tool shown for a class demonstration.</p>
+          <a class="btn" href="https://pinn-settlement-app-i2buez5m5k9jfhk5kslheo.streamlit.app/" target="_blank" rel="noopener">Open the app &#8599;</a>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14L26 24L40 10M26 24L16 38M26 24L38 36" fill="none" stroke="#9aaabb" stroke-width="2"/><g fill="#1F4E79"><circle cx="12" cy="14" r="5"/><circle cx="40" cy="10" r="4"/><circle cx="16" cy="38" r="4"/><circle cx="38" cy="36" r="5"/></g><circle cx="26" cy="24" r="7" fill="#c9a36a"/></svg>
+          <h3>UHPC literature review</h3>
+          <p>For a smart-concrete class, I built an LLM-maintained wiki of the literature on ultra-high-performance concrete (UHPC), organized by theme: materials, early-age behavior, durability, structural performance, and sustainability.</p>
+          <p class="meta">The map shows 37 pages and their links; point at a dot to see its connections. The slides show how this website and wiki were built (use the arrow keys).</p>
+          <div class="buttons">
+            <a class="btn" href="uhpc-wiki.html">Wiki map</a>
+            <a class="btn ghost" href="presentation.html">Presentation slides</a>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <ul>
-      <li>Email: <a href="mailto:raksmeyga2016@gmail.com">raksmeyga2016@gmail.com</a></li>
-      <li><a href="https://www.researchgate.net/profile/Thea-Raksmey">ResearchGate</a></li>
-      <li><a href="https://orcid.org/0009-0009-3746-4283">ORCID: 0009-0009-3746-4283</a></li>
-      <li><a href="https://github.com/raksmey198">GitHub: raksmey198</a></li>
-    </ul>
+    <div class="wrap reveal">
+      <h2>Contact</h2>
+      <p class="lead">Questions about my research are welcome.</p>
+      <ul class="contact">
+        <li><a class="btn" href="mailto:raksmeyga2016@gmail.com">raksmeyga2016@gmail.com</a></li>
+        <li><a class="btn ghost" href="https://www.researchgate.net/profile/Thea-Raksmey">ResearchGate</a></li>
+        <li><a class="btn ghost" href="https://orcid.org/0009-0009-3746-4283">ORCID: 0009-0009-3746-4283</a></li>
+        <li><a class="btn ghost" href="https://github.com/raksmey198">GitHub: raksmey198</a></li>
+      </ul>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">&copy; 2026 Raksmey Thea</div>
 </footer>
+
+<script>
+  // fade sections in as they appear, and mark the section being read in the menu
+  (function () {
+    var blocks = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      blocks.forEach(function (b) { b.classList.add("seen"); });
+      return;
+    }
+    var show = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); show.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    blocks.forEach(function (b) { show.observe(b); });
+    var menu = document.querySelector("nav"), links = menu.querySelectorAll("a");
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) {
+            var on = a.getAttribute("href") === "#" + e.target.id;
+            a.classList.toggle("on", on);
+            // on a phone the menu scrolls sideways: keep the current item in view
+            if (on) { menu.scrollLeft += a.getBoundingClientRect().left - menu.getBoundingClientRect().left - 30; }
+          });
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("main section").forEach(function (s) { spy.observe(s); });
+    window.addEventListener("beforeprint", function () { blocks.forEach(function (b) { b.classList.add("seen"); }); });
+  })();
+</script>
 </body>
 </html>
