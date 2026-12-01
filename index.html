@@ -83,14 +83,6 @@
   .js .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
   .js .reveal.seen { opacity:1; transform:none; }
 
-  .flow { stroke-dasharray:7 7; animation:flow 1.4s linear infinite; }
-  .drop { animation:rise 4s ease-in infinite; opacity:0; }
-  .load { animation:settle 9s ease-in-out infinite alternate; }
-  .curve { stroke-dasharray:260; animation:draw 9s ease-out infinite; }
-  @keyframes flow { to { stroke-dashoffset:-14; } }
-  @keyframes rise { 0% { transform:translateY(0); opacity:0; } 15% { opacity:1; } 85% { opacity:1; } 100% { transform:translateY(-135px); opacity:0; } }
-  @keyframes settle { 0% { transform:translateY(0); } 100% { transform:translateY(12px); } }
-  @keyframes draw { 0% { stroke-dashoffset:260; } 70%, 100% { stroke-dashoffset:0; } }
 
   @media (max-width:760px) {
     .hero .wrap { grid-template-columns:1fr; padding-top:40px; padding-bottom:40px; }
@@ -104,9 +96,6 @@
   }
   @media (prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto; }
-    .flow, .drop, .load, .curve { animation:none; }
-    .drop { opacity:1; }
-    .curve { stroke-dasharray:none; }
     .js .reveal { opacity:1; transform:none; transition:none; }
   }
 </style>
@@ -141,30 +130,16 @@
       </div>
     </div>
 
-    <svg class="art" viewBox="0 0 440 330" role="img" aria-label="Illustration: a fill load on soft clay with vertical drains. Water rises through the drains while the ground settles over time.">
-      <rect x="0" y="0" width="440" height="330" rx="16" fill="#0d2a43"/>
-      <rect x="244" y="10" width="184" height="66" rx="8" fill="#ffffff" opacity=".96"/>
-      <text x="254" y="25" font-size="11" fill="#566574">Settlement with time</text>
-      <path d="M256 32V68H418" fill="none" stroke="#9aaabb" stroke-width="1.2"/>
-      <path class="curve" d="M258 33C282 36 292 58 322 62S388 66 416 66" fill="none" stroke="#2a6aa3" stroke-width="2.6" stroke-linecap="round"/>
-      <rect x="14" y="118" width="412" height="152" fill="#4e6d85"/>
-      <rect x="14" y="270" width="412" height="46" fill="#33495c"/>
-      <g class="load">
-        <path d="M70 108L112 78H328L370 108Z" fill="#c9a36a"/>
-        <rect x="14" y="107" width="412" height="12" fill="#b78f57"/>
-        <text x="220" y="99" font-size="13" text-anchor="middle" fill="#3a2a10">Fill</text>
-      </g>
-      <g stroke="#e8f4ff" stroke-width="3" fill="none">
-        <path class="flow" d="M98 268V120"/><path class="flow" d="M159 268V120"/><path class="flow" d="M220 268V120"/>
-        <path class="flow" d="M281 268V120"/><path class="flow" d="M342 268V120"/>
-      </g>
-      <g fill="#7fd0ff">
-        <circle class="drop" cx="98" cy="260" r="5"/><circle class="drop" cx="159" cy="260" r="5" style="animation-delay:1.1s"/>
-        <circle class="drop" cx="220" cy="260" r="5" style="animation-delay:2.3s"/><circle class="drop" cx="281" cy="260" r="5" style="animation-delay:.6s"/>
-        <circle class="drop" cx="342" cy="260" r="5" style="animation-delay:1.8s"/>
-      </g>
-      <text x="26" y="200" font-size="13" fill="#ffffff">Soft clay</text>
-      <text x="220" y="297" font-size="12" text-anchor="middle" fill="#cfe0f0">Vertical drains speed up consolidation</text>
+    <svg class="art" viewBox="0 0 440 290" role="img" aria-label="Diagram: a fill load on soft clay improved with prefabricated vertical drains (PVD).">
+      <rect x="0" y="0" width="440" height="290" rx="16" fill="#0d2a43"/>
+      <rect x="14" y="108" width="412" height="166" rx="4" fill="#4e6d85"/>
+      <path d="M70 96L116 42H324L370 96Z" fill="#c9a36a"/>
+      <rect x="14" y="95" width="412" height="14" fill="#b78f57"/>
+      <path d="M98 109V252M159 109V252M220 109V252M281 109V252M342 109V252" stroke="#e8f4ff" stroke-width="3.5" stroke-dasharray="9 6" fill="none"/>
+      <text x="220" y="76" font-size="17" font-weight="bold" text-anchor="middle" fill="#3a2a10">Fill</text>
+      <text x="55" y="186" font-size="15" text-anchor="middle" fill="#ffffff">Soft clay</text>
+      <path d="M345 186H368" stroke="#ffffff" stroke-width="1.4"/>
+      <text x="373" y="191" font-size="15" font-weight="bold" fill="#ffffff">PVD</text>
     </svg>
   </div>
 </div>
@@ -316,6 +291,7 @@
       <p class="lead">Questions about my research are welcome.</p>
       <ul class="contact">
         <li><a class="btn" href="mailto:raksmeyga2016@gmail.com">raksmeyga2016@gmail.com</a></li>
+        <li><a class="btn ghost" href="https://www.linkedin.com/in/raksmey-thea-b7b262291/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a class="btn ghost" href="https://www.researchgate.net/profile/Thea-Raksmey">ResearchGate</a></li>
         <li><a class="btn ghost" href="https://orcid.org/0009-0009-3746-4283">ORCID: 0009-0009-3746-4283</a></li>
         <li><a class="btn ghost" href="https://github.com/raksmey198">GitHub: raksmey198</a></li>
